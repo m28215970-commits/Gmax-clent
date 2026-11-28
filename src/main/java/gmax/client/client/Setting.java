@@ -47,4 +47,13 @@ public abstract class Setting {
         public void click(double mx, double rx, double rw, int b) { apply(mx, rx, rw); }
         public void drag(double mx, double rx, double rw) { apply(mx, rx, rw); }
     }
+    public static class Button extends Setting {
+        private final java.util.function.Supplier<String> label;
+        private final Runnable action;
+        public Button(String n, java.util.function.Supplier<String> label, Runnable action) {
+            super(n); this.label = label; this.action = action;
+        }
+        public String display() { return name + ": §b" + label.get(); }
+        public void click(double mx, double rx, double rw, int b) { action.run(); }
+    }
 }
