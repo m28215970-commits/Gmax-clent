@@ -43,4 +43,12 @@ public class Esp extends Module {
     protected void onDisable() {
         if (hook != null) WorldRenderEvents.AFTER_TRANSLUCENT.unregister(hook);
     }
+    @Override
+    public java.util.List<Setting> getSettings() {
+        return java.util.List.of(
+            new Setting.Slider("Red", 0, 255, 1, () -> (double) r, v -> r = v.intValue()),
+            new Setting.Slider("Green", 0, 255, 1, () -> (double) g, v -> g = v.intValue()),
+            new Setting.Slider("Blue", 0, 255, 1, () -> (double) b, v -> b = v.intValue())
+        );
+    }
 }
