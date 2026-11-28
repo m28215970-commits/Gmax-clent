@@ -23,4 +23,8 @@ public class TriggerBot extends Module {
         mc.interactionManager.attackEntity(mc.player, p);
         mc.player.swingHand(Hand.MAIN_HAND);
     }
+    @Override
+    public java.util.List<Setting> getSettings() {
+        return java.util.List.of(new Setting.Bool("Crit", () -> critMode, v -> critMode = v));
+    }
 }
