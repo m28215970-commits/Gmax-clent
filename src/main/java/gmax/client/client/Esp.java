@@ -12,7 +12,7 @@ import org.lwjgl.glfw.GLFW;
 public class Esp extends Module {
 
     public int r = 255, g = 60, b = 60;
-    private WorldRenderEvents.WorldRenderCallback hook;
+    private WorldRenderEvents.AfterTranslucent hook; 
 
     public Esp() {
         super("ESP", GLFW.GLFW_KEY_Y);
