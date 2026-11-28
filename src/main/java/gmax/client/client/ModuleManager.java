@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +15,7 @@ public class ModuleManager {
 
     public static final List<Module> MODULES = new ArrayList<>();
     private static final List<KeyBinding> BINDS = new ArrayList<>();
+    private static KeyBinding openGui;
 
     public static Esp esp;
     public static Xray xray;
@@ -25,21 +27,19 @@ public class ModuleManager {
     public static NightVision nightVision;
 
     public static void init() {
-        esp = new Esp();
-        xray = new Xray();
-        target = new TargetPlayer();
-        near = new Near();
-        killAura = new KillAura();
-        triggerBot = new TriggerBot();
-        totemSwap = new TotemSwap();
-        nightVision = new NightVision();
-
+        esp = new Esp(); xray = new Xray(); target = new TargetPlayer();
+        near = new Near(); killAura = new KillAura(); triggerBot = new TriggerBot();
+        totemSwap = new TotemSwap(); nightVision = new NightVision();
         add(esp); add(xray); add(target); add(near);
         add(killAura); add(triggerBot); add(totemSwap); add(nightVision);
+
+        openGui = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.gmax.gui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "category.gmax"));
 
         GmaxCommand.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (openGui.wasPressed()) client.setScreen(new GmaxScreen());
             for (int i = 0; i < MODULES.size(); i++) {
                 Module m = MODULES.get(i);
                 while (BINDS.get(i).wasPressed()) m.toggle();
@@ -62,8 +62,9 @@ public class ModuleManager {
 
     private static void add(Module m) {
         MODULES.add(m);
-        BINDS.add(KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.gmax." + m.name.toLowerCase(), InputUtil.Type.KEYSYM,
-                m.key, "category.gmax")));
+        KeyBinding kb = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.gmax." + m.name.toLowerCase(), InputUtil.Type.KEYSYM, m.key, "category.gmax"));
+        m.keyBinding = kb;
+        BINDS.add(kb);
     }
 }
