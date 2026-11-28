@@ -2,7 +2,10 @@ package gmax.client.client.module;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.option.KeyBinding;
 import net.minecraft.text.Text;
+
+import java.util.List;
 
 public abstract class Module {
 
@@ -11,6 +14,7 @@ public abstract class Module {
     public final String name;
     public final int key;
     public boolean enabled;
+    public KeyBinding keyBinding;
 
     protected Module(String name, int key) {
         this.name = name;
@@ -26,12 +30,13 @@ public abstract class Module {
         }
     }
 
-    // окно крита: в воздухе, падаем, не в воде
     protected boolean isCritWindow() {
         var p = mc.player;
         return !p.isOnGround() && p.fallDistance > 0
                 && p.getVelocity().y < 0 && !p.isTouchingWater();
     }
+
+    public List<Setting> getSettings() { return List.of(); }
 
     protected void onEnable() {}
     protected void onDisable() {}
