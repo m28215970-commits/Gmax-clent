@@ -54,4 +54,12 @@ public class KillAura extends Module {
         mc.player.swingHand(Hand.MAIN_HAND);
         delay = random.nextInt(maxDelay + 1);
     }
+    @Override
+    public java.util.List<Setting> getSettings() {
+        return java.util.List.of(
+            new Setting.Slider("Range", 1, 6, 0.1, () -> range, v -> range = v),
+            new Setting.Slider("Delay", 0, 10, 1, () -> (double) maxDelay, v -> maxDelay = v.intValue()),
+            new Setting.Bool("Players", () -> players, v -> players = v)
+        );
+    }
 }
