@@ -5,7 +5,7 @@ import net.minecraft.screen.slot.SlotActionType;
 import org.lwjgl.glfw.GLFW;
 
 public class TotemSwap extends Module {
-
+    
     private int cooldown;
 
     public TotemSwap() { super("TotemSwap", GLFW.GLFW_KEY_G); }
