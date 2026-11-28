@@ -1,10 +1,11 @@
 package gmax.client.client;
 
+import gmax.client.client.module.ModuleManager;
 import net.fabricmc.api.ClientModInitializer;
 
 public class GmaxClientClient implements ClientModInitializer {
-	@Override
-	public void onInitializeClient() {
-		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
-	}
+    @Override
+    public void onInitializeClient() {
+        ModuleManager.init();
+    }
 }
