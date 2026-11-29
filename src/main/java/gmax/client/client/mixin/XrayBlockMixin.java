@@ -17,6 +17,7 @@ public class XrayBlockMixin {
     @Inject(method = "shouldDrawSide", at = @At("HEAD"), cancellable = true)
     private void gmax$xray(BlockState state, BlockView world, BlockPos pos,
                            Direction direction, CallbackInfoReturnable<Boolean> cir) {
-        if (Xray.active) cir.setReturnValue(false);
+        if (!Xray.active) return;
+        cir.setReturnValue(Xray.ORES.contains(state.getBlock()));
     }
 }
