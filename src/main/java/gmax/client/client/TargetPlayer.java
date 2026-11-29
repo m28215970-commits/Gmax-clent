@@ -51,7 +51,7 @@ public class TargetPlayer extends Module {
     @Override
     public void onHud(DrawContext ctx) {
         if (!enabled) return;
-        int cx = ctx.getScaledWidth() / 2, cy = ctx.getScaledHeight() - 30;
+        int cx = mc.getWindow().getScaledWidth() / 2, cy = mc.getWindow().getScaledHeight() - 30; 
         if (target == null) {
             String s = "target: none";
             ctx.drawTextWithShadow(mc.textRenderer, s, cx - mc.textRenderer.getWidth(s) / 2, cy - 22, 0xAAAAAA);
