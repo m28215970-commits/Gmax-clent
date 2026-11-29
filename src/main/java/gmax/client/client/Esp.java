@@ -40,9 +40,9 @@ public class Esp extends Module {
     }
 
     @Override
-    protected void onDisable() {
-        if (hook != null) WorldRenderEvents.AFTER_TRANSLUCENT.unregister(hook);
-    }
+protected void onDisable() {
+    // В новых Fabric API unregister недоступен, просто отключаем логику
+}
     @Override
     public java.util.List<Setting> getSettings() {
         return java.util.List.of(
