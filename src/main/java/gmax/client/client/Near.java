@@ -21,7 +21,7 @@ public class Near extends Module {
         for (PlayerEntity p : mc.world.getPlayers())
             if (p != mc.player && mc.player.distanceTo(p) <= radius) list.add(p);
         list.sort(Comparator.comparingDouble(p -> mc.player.distanceTo(p)));
-        int sw = ctx.getScaledWidth(), y = 4;
+        int sw = mc.getWindow().getScaledWidth(), y = 4; 
         for (PlayerEntity p : list) {
             double d = mc.player.distanceTo(p);
             String line = String.format("%s §7%.0fm §f(%.0f %.0f %.0f)",
