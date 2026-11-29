@@ -1,38 +1,26 @@
 {
-	"schemaVersion": 1,
-	"id": "gmax-client",
-	"version": "${version}",
-	"name": "Gmax client",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/gmax-client/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"gmax.client.GmaxClient"
-		],
-		"client": [
-			"gmax.client.client.GmaxClientClient"
-		]
-	},
-	"mixins": [
-		"gmax-client.mixins.json",
-		{
-			"config": "gmax-client.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~1.21.1",
-		"java": ">=21",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "gmax-client",
+  "version": "${version}",
+  "name": "Gmax Client",
+  "description": "Cheat client for Minecraft 1.21.1",
+  "authors": [],
+  "contact": {},
+  "license": "CC0-1.0",
+  "icon": "assets/gmax-client/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "gmax.client.client.GmaxClientClient"
+    ]
+  },
+  "mixins": [
+    "gmax-client.client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
 }
